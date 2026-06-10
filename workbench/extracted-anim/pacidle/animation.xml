@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<opml version="1.0">
+  <package name="AnimIdle" idle="true">
+	<animation name="AnimIdle">
+	  <conditions idle="true"></conditions>
+	  <way start="State1" stop="State1" enter="true" exit="true" prob="6000"></way>
+	  <file>hamster_0000</file>
+	  <file>hamster_0000</file>
+	  <file>hamster_0000</file>
+	  <file>hamster_0000</file>
+	  <file>hamster_0000</file>
+	</animation>
+  </package>
+</opml>

@@ -1,0 +1,46 @@
+.hamster-shell {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+}
+
+.hamster-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hamster-resize-grip {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 2px;
+  box-sizing: border-box;
+  cursor: nwse-resize;
+  opacity: 0;
+  transition: opacity 140ms ease;
+  touch-action: none;
+}
+
+.hamster-shell:hover .hamster-resize-grip,
+.hamster-resize-grip.is-resizing {
+  opacity: 1;
+}
+
+.hamster-resize-grip svg {
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.85));
+}
+
+.hamster-resize-grip svg path {
+  stroke: rgba(255, 255, 255, 0.92);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  fill: none;
+}

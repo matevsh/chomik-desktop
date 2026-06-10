@@ -1,0 +1,202 @@
+{
+  "version": 2,
+  "skin": "original-brown",
+  "runtime": "spritesheet",
+  "generatedAt": "2026-06-10T16:36:47.852Z",
+  "animations": {
+    "idle": {
+      "spritesheet": "sheets/idle.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frames": 21,
+      "columns": 16,
+      "sourceFps": 12,
+      "loop": true,
+      "source": "pacidle0.anim",
+      "contentRect": {
+        "x": 152,
+        "y": 135,
+        "width": 88,
+        "height": 105
+      }
+    },
+    "random": {
+      "spritesheet": "sheets/random.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frames": 80,
+      "columns": 16,
+      "sourceFps": 18,
+      "loop": false,
+      "source": "pacidle1.anim",
+      "contentRect": {
+        "x": 134,
+        "y": 128,
+        "width": 106,
+        "height": 112
+      }
+    },
+    "carriedStart": {
+      "spritesheet": "sheets/carriedStart.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frames": 5,
+      "columns": 5,
+      "sourceFps": 24,
+      "loop": false,
+      "source": "paccharacter.anim",
+      "frameRange": [
+        1120,
+        1124
+      ],
+      "contentRect": {
+        "x": 147,
+        "y": 117,
+        "width": 94,
+        "height": 123
+      }
+    },
+    "carried": {
+      "spritesheet": "sheets/carried.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frames": 30,
+      "columns": 16,
+      "sourceFps": 24,
+      "loop": true,
+      "source": "paccharacter.anim",
+      "frameRange": [
+        1145,
+        1174
+      ],
+      "contentRect": {
+        "x": 144,
+        "y": 112,
+        "width": 97,
+        "height": 121
+      }
+    },
+    "carriedEnd": {
+      "spritesheet": "sheets/carriedEnd.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frames": 15,
+      "columns": 15,
+      "sourceFps": 24,
+      "loop": false,
+      "source": "paccharacter.anim",
+      "frameRange": [
+        1175,
+        1189
+      ],
+      "contentRect": {
+        "x": 144,
+        "y": 113,
+        "width": 97,
+        "height": 127
+      }
+    },
+    "dragHover": {
+      "spritesheet": "sheets/dragHover.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frames": 180,
+      "columns": 16,
+      "sourceFps": 24,
+      "loop": true,
+      "source": "pacdragfile.anim",
+      "contentRect": {
+        "x": 109,
+        "y": 128,
+        "width": 131,
+        "height": 118
+      }
+    },
+    "eating": {
+      "spritesheet": "sheets/eating.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frames": 130,
+      "columns": 16,
+      "sourceFps": 24,
+      "loop": false,
+      "source": "pacdropfile.anim",
+      "contentRect": {
+        "x": 109,
+        "y": 128,
+        "width": 131,
+        "height": 118
+      }
+    },
+    "typing": {
+      "spritesheet": "sheets/typing.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frames": 140,
+      "columns": 16,
+      "sourceFps": 24,
+      "loop": true,
+      "source": "pactyping.anim",
+      "contentRect": {
+        "x": 108,
+        "y": 128,
+        "width": 132,
+        "height": 115
+      }
+    },
+    "music": {
+      "spritesheet": "sheets/music.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frames": 130,
+      "columns": 16,
+      "sourceFps": 24,
+      "loop": true,
+      "source": "pacmusic.anim",
+      "contentRect": {
+        "x": 116,
+        "y": 114,
+        "width": 124,
+        "height": 126
+      }
+    },
+    "screenshot": {
+      "spritesheet": "sheets/screenshot.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frames": 140,
+      "columns": 16,
+      "sourceFps": 24,
+      "loop": false,
+      "source": "pacscreenshot.anim",
+      "contentRect": {
+        "x": 110,
+        "y": 99,
+        "width": 130,
+        "height": 141
+      }
+    },
+    "sleeping": {
+      "spritesheet": "sheets/sleeping.png",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frames": 220,
+      "columns": 16,
+      "sourceFps": 18,
+      "loop": true,
+      "source": "pacidle9.anim",
+      "contentRect": {
+        "x": 48,
+        "y": 54,
+        "width": 193,
+        "height": 186
+      }
+    }
+  },
+  "contentRect": {
+    "x": 48,
+    "y": 54,
+    "width": 193,
+    "height": 192
+  }
+}

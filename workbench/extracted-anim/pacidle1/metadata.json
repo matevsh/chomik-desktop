@@ -1,0 +1,6 @@
+{
+  "source": "C:\\Users\\mateu\\AppData\\Local\\Temp\\chomikbox_extract\\Program Files\\ChomikBox\\files\\anim\\pacidle1.anim",
+  "imageCount": 160,
+  "hasXml": false,
+  "nextStep": "Pair .p/.a frames, compose PNG alpha, interpolate to 60fps, then build spritesheets."
+}
