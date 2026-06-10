@@ -19,6 +19,14 @@
 > [!IMPORTANT]
 > Chomik Desktop is alpha software. Features, configuration, and future public APIs may change before a stable release.
 
+## Demo
+
+<p align="center">
+  <a href="https://youtu.be/LiMv_NtQATE">
+    <img src="https://i.ytimg.com/vi/LiMv_NtQATE/hqdefault.jpg?sqp=-oaymwEmCOADEOgC8quKqQMa8AEB-AHUBoAC4AOKAgwIABABGCMgXSh_MA8=&amp;rs=AOn4CLAn-aacJuWnHWH5OgPKzcViwIA76A" width="720" alt="Watch Chomik Desktop demo" />
+  </a>
+</p>
+
 ## What it does
 
 Chomik Desktop is a transparent, always-on-top desktop companion built with Tauri, Rust, React, TypeScript, and Canvas 2D.
