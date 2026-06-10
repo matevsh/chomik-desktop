@@ -11,11 +11,12 @@ use tauri::{
     image::Image,
     menu::{Menu, MenuItem},
     tray::TrayIconBuilder,
-    AppHandle, Emitter, LogicalSize, Manager, PhysicalPosition, Runtime, WebviewWindow,
+    AppHandle, Emitter, LogicalSize, Manager, PhysicalPosition,
 };
 
-const CONFIG_DIR_NAME: &str = "ChomikBox";
+const CONFIG_DIR_NAME: &str = "ChomikDesktop";
 const CONFIG_FILE_NAME: &str = "config.json";
+const TARGET_FOLDER_NAME: &str = "Chomik";
 const SYSTEM_EVENT_NAME: &str = "hamster://system-event";
 const WINDOW_DRAG_RELEASED_EVENT_NAME: &str = "hamster://window-drag-released";
 
@@ -24,25 +25,23 @@ const WINDOW_DRAG_RELEASED_EVENT_NAME: &str = "hamster://window-drag-released";
 const MIN_WINDOW_SIZE: f64 = 96.0;
 const MAX_WINDOW_SIZE: f64 = 512.0;
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AppConfig {
     pub window_position: Option<WindowPosition>,
     #[serde(default)]
     pub window_size: Option<WindowSize>,
-    pub autostart: bool,
     pub target_folder: PathBuf,
-    pub sound_enabled: bool,
 }
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct WindowPosition {
     pub x: i32,
     pub y: i32,
 }
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct WindowSize {
     pub width: f64,
@@ -91,16 +90,9 @@ impl Default for AppConfig {
         Self {
             window_position: None,
             window_size: None,
-            autostart: true,
             target_folder: default_target_folder(),
-            sound_enabled: true,
         }
     }
-}
-
-#[tauri::command]
-fn load_config() -> Result<AppConfig, String> {
-    read_config().map_err(|error| error.to_string())
 }
 
 #[tauri::command]
@@ -123,7 +115,7 @@ fn save_window_size(width: f64, height: f64) -> Result<(), String> {
 #[tauri::command]
 fn move_dropped_files(paths: Vec<String>) -> Result<MoveResult, String> {
     if paths.is_empty() {
-        return Err("Nie otrzymano zadnych plikow do przeniesienia.".into());
+        return Err("No files were provided.".into());
     }
 
     let config = read_config().map_err(|error| error.to_string())?;
@@ -135,7 +127,7 @@ fn move_dropped_files(paths: Vec<String>) -> Result<MoveResult, String> {
     for planned_move in planned_moves {
         move_path(&planned_move.from, &planned_move.to).map_err(|error| {
             format!(
-                "Nie udalo sie przeniesc {} do {}: {}",
+                "Could not move {} to {}: {}",
                 planned_move.from.display(),
                 planned_move.to.display(),
                 error
@@ -152,33 +144,23 @@ fn move_dropped_files(paths: Vec<String>) -> Result<MoveResult, String> {
 }
 
 #[tauri::command]
-fn show_main_window<R: Runtime>(window: WebviewWindow<R>) -> Result<(), String> {
-    window.show().map_err(|error| error.to_string())?;
-    window.set_focus().map_err(|error| error.to_string())
-}
-
-#[tauri::command]
 fn watch_window_drag_release(app: AppHandle, drag_id: u32) {
     thread::spawn(move || {
         if wait_for_left_mouse_release() {
-            let _ = app.emit(WINDOW_DRAG_RELEASED_EVENT_NAME, WindowDragReleasedEvent { drag_id });
+            let _ = app.emit(
+                WINDOW_DRAG_RELEASED_EVENT_NAME,
+                WindowDragReleasedEvent { drag_id },
+            );
         }
     });
 }
 
 pub fn run() {
     tauri::Builder::default()
-        .plugin(tauri_plugin_dialog::init())
-        .plugin(tauri_plugin_autostart::init(
-            tauri_plugin_autostart::MacosLauncher::LaunchAgent,
-            Some(vec![]),
-        ))
         .invoke_handler(tauri::generate_handler![
-            load_config,
             move_dropped_files,
             save_window_position,
             save_window_size,
-            show_main_window,
             watch_window_drag_release
         ])
         .setup(|app| {
@@ -189,17 +171,16 @@ pub fn run() {
             Ok(())
         })
         .run(tauri::generate_context!())
-        .expect("failed to run ChomikBox MVP");
+        .expect("failed to run Chomik Desktop");
 }
 
 fn setup_tray(app: &AppHandle) -> tauri::Result<()> {
-    let settings = MenuItem::with_id(app, "settings", "Ustawienia", false, None::<&str>)?;
-    let about = MenuItem::with_id(app, "about", "O programie", true, None::<&str>)?;
-    let quit = MenuItem::with_id(app, "quit", "Zamknij", true, None::<&str>)?;
-    let menu = Menu::with_items(app, &[&settings, &about, &quit])?;
+    let about = MenuItem::with_id(app, "about", "About", true, None::<&str>)?;
+    let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
+    let menu = Menu::with_items(app, &[&about, &quit])?;
 
     TrayIconBuilder::with_id("main-tray")
-        .tooltip("ChomikBox")
+        .tooltip("Chomik Desktop")
         .icon(tray_icon())
         .menu(&menu)
         .on_menu_event(|app, event| match event.id().as_ref() {
@@ -259,22 +240,26 @@ fn clamp_window_dimension(value: f64) -> f64 {
     value.clamp(MIN_WINDOW_SIZE, MAX_WINDOW_SIZE)
 }
 
-fn plan_dropped_file_moves(paths: Vec<String>, target_folder: &Path) -> Result<Vec<MovedFile>, String> {
+fn plan_dropped_file_moves(
+    paths: Vec<String>,
+    target_folder: &Path,
+) -> Result<Vec<MovedFile>, String> {
     let mut reserved_destinations = HashSet::with_capacity(paths.len());
     let mut planned_moves = Vec::with_capacity(paths.len());
 
     for raw_path in paths {
         let from = PathBuf::from(raw_path);
         if !from.exists() {
-            return Err(format!("Plik nie istnieje: {}", from.display()));
+            return Err(format!("Path does not exist: {}", from.display()));
         }
 
         let file_name = from
             .file_name()
-            .ok_or_else(|| format!("Nieprawidlowa sciezka: {}", from.display()))?;
+            .ok_or_else(|| format!("Invalid path: {}", from.display()))?;
 
         // Reserve destinations during preflight so simultaneous drops with the same file name do not collide.
-        let destination = next_available_path(&target_folder.join(file_name), &reserved_destinations);
+        let destination =
+            next_available_path(&target_folder.join(file_name), &reserved_destinations);
 
         reserved_destinations.insert(destination.clone());
         planned_moves.push(MovedFile {
@@ -301,6 +286,10 @@ fn ensure_config() -> std::io::Result<()> {
 
 fn read_config() -> std::io::Result<AppConfig> {
     let path = config_file_path();
+    read_config_from(&path)
+}
+
+fn read_config_from(path: &Path) -> std::io::Result<AppConfig> {
     if !path.exists() {
         return Ok(AppConfig::default());
     }
@@ -312,6 +301,10 @@ fn read_config() -> std::io::Result<AppConfig> {
 
 fn write_config(config: &AppConfig) -> std::io::Result<()> {
     let path = config_file_path();
+    write_config_to(&path, config)
+}
+
+fn write_config_to(path: &Path, config: &AppConfig) -> std::io::Result<()> {
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent)?;
     }
@@ -333,7 +326,7 @@ fn default_target_folder() -> PathBuf {
         .map(PathBuf::from)
         .unwrap_or_else(std::env::temp_dir)
         .join("Desktop")
-        .join("ChomikBox")
+        .join(TARGET_FOLDER_NAME)
 }
 
 fn next_available_path(path: &Path, reserved: &HashSet<PathBuf>) -> PathBuf {
@@ -459,7 +452,7 @@ fn watch_windows_events(sender: mpsc::Sender<SystemEvent>) {
 
         let fullscreen = unsafe {
             let hwnd = GetForegroundWindow();
-            if hwnd.0 == std::ptr::null_mut() {
+            if hwnd.0.is_null() {
                 false
             } else {
                 let mut rect = RECT::default();
@@ -547,5 +540,88 @@ fn wait_for_left_mouse_release() -> bool {
 fn watch_windows_events(_sender: mpsc::Sender<SystemEvent>) {
     loop {
         thread::sleep(Duration::from_secs(60));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    fn test_directory(name: &str) -> PathBuf {
+        let nonce = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .expect("system time should be after the Unix epoch")
+            .as_nanos();
+        std::env::temp_dir().join(format!("chomik-desktop-{name}-{nonce}"))
+    }
+
+    #[test]
+    fn clamps_window_dimensions_to_supported_range() {
+        assert_eq!(clamp_window_dimension(40.0), MIN_WINDOW_SIZE);
+        assert_eq!(clamp_window_dimension(180.0), 180.0);
+        assert_eq!(clamp_window_dimension(900.0), MAX_WINDOW_SIZE);
+    }
+
+    #[test]
+    fn plans_unique_destinations_for_duplicate_file_names() {
+        let root = test_directory("duplicate-files");
+        let source_a = root.join("source-a");
+        let source_b = root.join("source-b");
+        let target = root.join("target");
+        fs::create_dir_all(&source_a).expect("source-a should be created");
+        fs::create_dir_all(&source_b).expect("source-b should be created");
+        fs::create_dir_all(&target).expect("target should be created");
+
+        let first = source_a.join("notes.txt");
+        let second = source_b.join("notes.txt");
+        fs::write(&first, "first").expect("first source file should be written");
+        fs::write(&second, "second").expect("second source file should be written");
+
+        let planned = plan_dropped_file_moves(
+            vec![
+                first.to_string_lossy().into_owned(),
+                second.to_string_lossy().into_owned(),
+            ],
+            &target,
+        )
+        .expect("moves should be planned");
+
+        assert_eq!(planned[0].to, target.join("notes.txt"));
+        assert_eq!(planned[1].to, target.join("notes (1).txt"));
+
+        fs::remove_dir_all(root).expect("test directory should be removed");
+    }
+
+    #[test]
+    fn rejects_missing_drop_paths_before_moving_anything() {
+        let target = test_directory("missing-path");
+        let missing = target.join("missing.txt");
+
+        let error = plan_dropped_file_moves(vec![missing.to_string_lossy().into_owned()], &target)
+            .expect_err("missing paths should be rejected");
+
+        assert!(error.contains("Path does not exist"));
+    }
+
+    #[test]
+    fn config_round_trip_preserves_user_settings() {
+        let root = test_directory("config");
+        let path = root.join("config.json");
+        let config = AppConfig {
+            window_position: Some(WindowPosition { x: 120, y: 240 }),
+            window_size: Some(WindowSize {
+                width: 220.0,
+                height: 220.0,
+            }),
+            target_folder: root.join("drop-target"),
+        };
+
+        write_config_to(&path, &config).expect("config should be written");
+        let restored = read_config_from(&path).expect("config should be read");
+
+        assert_eq!(restored, config);
+
+        fs::remove_dir_all(root).expect("test directory should be removed");
     }
 }

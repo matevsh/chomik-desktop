@@ -1,9 +1,12 @@
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { basename, extname, join } from 'node:path'
 
-const defaultInput = 'C:\\Users\\mateu\\AppData\\Local\\Temp\\chomikbox_extract\\Program Files\\ChomikBox\\files\\anim'
-const inputDir = process.argv[2] ?? defaultInput
+const inputDir = process.argv[2]
 const outputDir = process.argv[3] ?? join(process.cwd(), 'workbench', 'extracted-anim')
+
+if (!inputDir) {
+  throw new Error('Usage: pnpm assets:extract -- <source-directory> [output-directory]')
+}
 
 await mkdir(outputDir, { recursive: true })
 

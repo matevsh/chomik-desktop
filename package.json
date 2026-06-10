@@ -1,27 +1,46 @@
 {
-  "name": "chomikbox-mvp",
+  "name": "chomik-desktop",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "description": "A small, reactive desktop hamster.",
+  "author": "matevsh",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/matevsh/chomik-desktop.git"
+  },
+  "bugs": {
+    "url": "https://github.com/matevsh/chomik-desktop/issues"
+  },
   "type": "module",
+  "packageManager": "pnpm@11.5.3",
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=11"
+  },
   "scripts": {
     "dev": "vite",
     "tauri": "tauri",
     "icon:build": "node tools/create-icon.mjs",
-    "tauri:dev": "npm run icon:build && tauri dev",
-    "tauri:build": "npm run icon:build && tauri build",
+    "tauri:dev": "pnpm icon:build && tauri dev",
+    "tauri:build": "pnpm icon:build && tauri build",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "pnpm lint && pnpm test && pnpm build && pnpm rust:fmt && pnpm rust:clippy && pnpm rust:test",
+    "rust:fmt": "cargo fmt --manifest-path src-tauri/Cargo.toml -- --check",
+    "rust:clippy": "cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings",
+    "rust:test": "cargo test --manifest-path src-tauri/Cargo.toml",
     "preview": "vite preview",
     "assets:extract": "node tools/extract-anim-qres.mjs",
-    "assets:build": "node tools/build-hamster-spritesheets.mjs && node tools/annotate-content-bounds.mjs",
+    "assets:build": "node tools/build-assets.mjs",
     "assets:bounds": "node tools/annotate-content-bounds.mjs",
     "assets:cleanup:preview": "node tools/cleanup-sprites.mjs --preview",
     "assets:cleanup": "node tools/cleanup-sprites.mjs --write"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.11.0",
-    "@tauri-apps/plugin-autostart": "^2.5.1",
-    "@tauri-apps/plugin-dialog": "^2.7.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
@@ -39,6 +58,7 @@
     "sharp": "^0.34.5",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.59.2",
-    "vite": "^8.0.12"
+    "vite": "^8.0.12",
+    "vitest": "4.1.8"
   }
 }

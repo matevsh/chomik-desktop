@@ -1,7 +1,7 @@
 import { invoke } from '@tauri-apps/api/core'
 import { listen, type UnlistenFn } from '@tauri-apps/api/event'
 import { getCurrentWindow, type DragDropEvent } from '@tauri-apps/api/window'
-import type { AppConfig, MoveResult, SystemEvent } from './types'
+import type { MoveResult, SystemEvent } from './types'
 
 export interface WindowDragReleasedEvent {
   dragId: number
@@ -9,10 +9,6 @@ export interface WindowDragReleasedEvent {
 
 export function getHamsterWindow() {
   return getCurrentWindow()
-}
-
-export function loadConfig() {
-  return invoke<AppConfig>('load_config')
 }
 
 export function saveWindowPosition(x: number, y: number) {

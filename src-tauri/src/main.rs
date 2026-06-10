@@ -1,3 +1,3 @@
 fn main() {
-    chomikbox_mvp_lib::run();
+    chomik_desktop_lib::run();
 }

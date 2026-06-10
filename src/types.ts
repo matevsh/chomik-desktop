@@ -18,14 +18,6 @@ export interface SystemEvent {
   active: boolean
 }
 
-export interface AppConfig {
-  windowPosition: { x: number; y: number } | null
-  windowSize: { width: number; height: number } | null
-  autostart: boolean
-  targetFolder: string
-  soundEnabled: boolean
-}
-
 export interface MoveResult {
   moved: Array<{ from: string; to: string }>
   targetFolder: string

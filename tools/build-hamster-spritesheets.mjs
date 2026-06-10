@@ -2,11 +2,13 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import sharp from 'sharp'
 
-const sourceDir =
-  process.argv[2] ??
-  'C:\\Users\\mateu\\AppData\\Local\\Temp\\chomikbox_extract\\Program Files\\ChomikBox\\files\\anim'
+const sourceDir = process.argv[2]
 const outDir = process.argv[3] ?? join(process.cwd(), 'public', 'assets', 'hamster')
 const sheetsDir = join(outDir, 'sheets')
+
+if (!sourceDir) {
+  throw new Error('Usage: pnpm assets:build -- <source-directory> [output-directory]')
+}
 
 const animationSources = {
   idle: { file: 'pacidle0.anim', sourceFps: 12, loop: true },
@@ -26,7 +28,7 @@ await mkdir(sheetsDir, { recursive: true })
 
 const manifest = {
   version: 2,
-  skin: 'original-brown',
+  skin: 'classic-brown',
   runtime: 'spritesheet',
   generatedAt: new Date().toISOString(),
   animations: {},

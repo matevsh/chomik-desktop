@@ -9,7 +9,6 @@ import {
   listenForAbout,
   listenForDroppedFiles,
   listenForSystemEvents,
-  loadConfig,
   moveDroppedFiles,
   saveWindowPosition,
   type DragPoint,
@@ -36,8 +35,6 @@ function App() {
   }, [sprites])
 
   useEffect(() => {
-    void loadConfig()
-
     const randomTimer = window.setInterval(() => {
       hamsterRef.current.playRandomAnimation()
     }, 22_000 + Math.random() * 30_000)
@@ -88,7 +85,7 @@ function App() {
     }).then((unlisten) => unlisteners.push(unlisten))
 
     void listenForAbout(() => {
-      window.alert('ChomikBox MVP\nBrązowy chomik desktopowy dla Windows.')
+      window.alert('Chomik Desktop v0.1.0\nA small, reactive desktop hamster.')
     }).then((unlisten) => unlisteners.push(unlisten))
 
     function handleSystemEvent(event: SystemEvent) {

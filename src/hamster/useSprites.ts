@@ -12,7 +12,7 @@ export function useSprites(): LoadedSprites | null {
         if (!cancelled) setSprites(loaded)
       })
       .catch((error) => {
-        console.error('Could not load original hamster spritesheets, falling back to procedural placeholder.', error)
+        console.error('Could not load hamster spritesheets, falling back to the procedural placeholder.', error)
       })
 
     return () => {

@@ -19,7 +19,7 @@ const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
 const runId = new Date().toISOString().replaceAll(':', '-').replaceAll('.', '-')
 
 if (options.preview) {
-  const previewDir = options.previewDir ?? join(tmpdir(), `chomikbox-cleanup-preview-${runId}`)
+  const previewDir = options.previewDir ?? join(tmpdir(), `chomik-desktop-cleanup-preview-${runId}`)
   await createPreview(manifest, assetsDir, previewDir, options)
   console.log(`Preview written to ${previewDir}`)
 } else if (options.write) {
@@ -99,8 +99,8 @@ async function cleanSheets(spriteManifest, rootDir, runIdentifier, cleanupOption
   }
 
   const sheetsDir = join(rootDir, 'sheets')
-  const stagingDir = join(tmpdir(), `chomikbox-cleanup-staging-${runIdentifier}`)
-  const backupDir = join(tmpdir(), `chomikbox-sheets-backup-${runIdentifier}`)
+  const stagingDir = join(tmpdir(), `chomik-desktop-cleanup-staging-${runIdentifier}`)
+  const backupDir = join(tmpdir(), `chomik-desktop-sheets-backup-${runIdentifier}`)
   await Promise.all([mkdir(stagingDir, { recursive: true }), mkdir(backupDir, { recursive: true })])
 
   const totals = createEmptyStats()
