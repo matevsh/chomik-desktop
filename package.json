@@ -14,7 +14,9 @@
     "preview": "vite preview",
     "assets:extract": "node tools/extract-anim-qres.mjs",
     "assets:build": "node tools/build-hamster-spritesheets.mjs && node tools/annotate-content-bounds.mjs",
-    "assets:bounds": "node tools/annotate-content-bounds.mjs"
+    "assets:bounds": "node tools/annotate-content-bounds.mjs",
+    "assets:cleanup:preview": "node tools/cleanup-sprites.mjs --preview",
+    "assets:cleanup": "node tools/cleanup-sprites.mjs --write"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.11.0",

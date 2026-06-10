@@ -72,6 +72,8 @@ export function AnimationCanvas({ state, sprites, onWindowDragStart, onWindowDra
 
     const context = canvas.getContext('2d', { willReadFrequently: true })
     if (!context) return
+    context.imageSmoothingEnabled = true
+    context.imageSmoothingQuality = 'high'
     contextRef.current = context
 
     const resize = () => {

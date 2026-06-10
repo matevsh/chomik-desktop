@@ -2,7 +2,7 @@
   "version": 2,
   "skin": "original-brown",
   "runtime": "spritesheet",
-  "generatedAt": "2026-06-10T16:36:47.852Z",
+  "generatedAt": "2026-06-10T17:56:16.997Z",
   "animations": {
     "idle": {
       "spritesheet": "sheets/idle.png",
@@ -14,10 +14,10 @@
       "loop": true,
       "source": "pacidle0.anim",
       "contentRect": {
-        "x": 152,
+        "x": 167,
         "y": 135,
-        "width": 88,
-        "height": 105
+        "width": 72,
+        "height": 103
       }
     },
     "random": {
@@ -30,10 +30,10 @@
       "loop": false,
       "source": "pacidle1.anim",
       "contentRect": {
-        "x": 134,
-        "y": 128,
-        "width": 106,
-        "height": 112
+        "x": 152,
+        "y": 129,
+        "width": 87,
+        "height": 110
       }
     },
     "carriedStart": {
@@ -50,10 +50,10 @@
         1124
       ],
       "contentRect": {
-        "x": 147,
+        "x": 163,
         "y": 117,
-        "width": 94,
-        "height": 123
+        "width": 77,
+        "height": 121
       }
     },
     "carried": {
@@ -70,10 +70,10 @@
         1174
       ],
       "contentRect": {
-        "x": 144,
+        "x": 165,
         "y": 112,
-        "width": 97,
-        "height": 121
+        "width": 76,
+        "height": 116
       }
     },
     "carriedEnd": {
@@ -90,10 +90,10 @@
         1189
       ],
       "contentRect": {
-        "x": 144,
+        "x": 154,
         "y": 113,
-        "width": 97,
-        "height": 127
+        "width": 86,
+        "height": 126
       }
     },
     "dragHover": {
@@ -106,10 +106,10 @@
       "loop": true,
       "source": "pacdragfile.anim",
       "contentRect": {
-        "x": 109,
-        "y": 128,
-        "width": 131,
-        "height": 118
+        "x": 134,
+        "y": 129,
+        "width": 106,
+        "height": 109
       }
     },
     "eating": {
@@ -122,10 +122,10 @@
       "loop": false,
       "source": "pacdropfile.anim",
       "contentRect": {
-        "x": 109,
-        "y": 128,
-        "width": 131,
-        "height": 118
+        "x": 134,
+        "y": 129,
+        "width": 106,
+        "height": 109
       }
     },
     "typing": {
@@ -138,10 +138,10 @@
       "loop": true,
       "source": "pactyping.anim",
       "contentRect": {
-        "x": 108,
-        "y": 128,
-        "width": 132,
-        "height": 115
+        "x": 125,
+        "y": 129,
+        "width": 114,
+        "height": 109
       }
     },
     "music": {
@@ -154,10 +154,10 @@
       "loop": true,
       "source": "pacmusic.anim",
       "contentRect": {
-        "x": 116,
-        "y": 114,
-        "width": 124,
-        "height": 126
+        "x": 136,
+        "y": 117,
+        "width": 104,
+        "height": 121
       }
     },
     "screenshot": {
@@ -170,10 +170,10 @@
       "loop": false,
       "source": "pacscreenshot.anim",
       "contentRect": {
-        "x": 110,
-        "y": 99,
-        "width": 130,
-        "height": 141
+        "x": 114,
+        "y": 104,
+        "width": 126,
+        "height": 134
       }
     },
     "sleeping": {
@@ -186,17 +186,29 @@
       "loop": true,
       "source": "pacidle9.anim",
       "contentRect": {
-        "x": 48,
-        "y": 54,
-        "width": 193,
-        "height": 186
+        "x": 84,
+        "y": 55,
+        "width": 157,
+        "height": 183
       }
     }
   },
   "contentRect": {
-    "x": 48,
-    "y": 54,
-    "width": 193,
-    "height": 192
+    "x": 84,
+    "y": 55,
+    "width": 157,
+    "height": 184
+  },
+  "assetCleanup": {
+    "version": 1,
+    "generatedAt": "2026-06-10T17:56:04.197Z",
+    "options": {
+      "shadowMaxAlpha": 220,
+      "shadowMaxLuminance": 130,
+      "shadowMaxChroma": 20,
+      "shadowStartRatio": 0.78125,
+      "transparentAlpha": 16,
+      "opaqueAlpha": 240
+    }
   }
 }
